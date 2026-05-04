@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>信非达服务 - 专注肯尼亚清关 | 一站式跨境物流服务</title>
+    <meta name="description" content="信非达国际货运代理，专注肯尼亚清关，为企业提供海运清关、空运清关、PVOC认证、蒙巴萨本地配送等一站式跨境物流服务。太阳能/电子产品专线，3-5天极速清关。">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind 自定义配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0066CC',
+                        'primary-dark': '#004d99',
+                        'primary-light': '#3388d6',
+                        accent: '#FF6600',
+                        'accent-dark': '#e55a00',
+                        'accent-light': '#ff8533',
+                        dark: '#1a1a1a',
+                        'gray-light': '#f5f5f5',
+                        'gray-medium': '#e0e0e0',
+                    },
+                    fontFamily: {
+                        sans: ['"PingFang SC"', '"Microsoft YaHei"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                        'slide-in-right': 'slideInRight 0.4s ease-out forwards',
+                        'count-up': 'countUp 2s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(0)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- 自定义样式 -->
+    <style>
+        :root {
+            --primary: #0066CC;
+            --primary-dark: #004d99;
+            --accent: #FF6600;
+            --accent-dark: #e55a00;
+            --text-dark: #1a1a1a;
+            --text-gray: #666666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        /* 全局平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        /* 导航栏过渡效果 */
+        #navbar {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: background-color, box-shadow, padding;
+            z-index: 1000;
+        }
+
+        .nav-transparent {
+            background-color: transparent !important;
+            box-shadow: none !important;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .nav-transparent .nav-link { color: #ffffff !important; }
+        .nav-transparent .nav-logo-text { color: #ffffff !important; }
+        .nav-transparent #mobile-menu-btn { color: #ffffff !important; }
+
+        .nav-solid {
+            background-color: #ffffff !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1) !important;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        .nav-solid .nav-link { color: #1a1a1a !important; }
+        .nav-solid .nav-logo-text { color: #1a1a1a !important; }
+        .nav-solid #mobile-menu-btn { color: #1a1a1a !important; }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 60%;
+            height: 2px;
+            background-color: #FF6600;
+            border-radius: 2px;
+            transition: transform 0.3s ease;
+        }
+        .nav-link:hover::after { transform: translateX(-50%) scaleX(1); }
+        .nav-solid .nav-link:hover { color: #0066CC !important; }
+        .nav-transparent .nav-link:hover { color: #ffffff !important; opacity: 0.9; }
+
+        /* 服务卡片悬停上浮效果 */
+        .service-card {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 102, 204, 0.15), 0 8px 16px rgba(0, 0, 0, 0.08);
+            border-color: #e0e8f0;
+        }
+
+        .advantage-card {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .advantage-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(0, 102, 204, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .btn-hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-hover-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+        }
+        .btn-hover-lift:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
+
+        .hero-overlay {
+            background: linear-gradient(135deg,
+                    rgba(0, 51, 102, 0.82) 0%,
+                    rgba(0, 40, 80, 0.78) 40%,
+                    rgba(0, 30, 60, 0.85) 100%);
+            z-index: 10;
+        }
+
+        /* ========== 背景轮播核心样式 ========== */
+        .hero-bg-carousel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center 30%;
+            background-repeat: no-repeat;
+            transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 0;
+            will-change: opacity;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+        /* 轮播指示点容器 */
+        .carousel-dots {
+            position: absolute;
+            bottom: 100px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 30;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            pointer-events: none;
+        }
+        .carousel-dots .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            pointer-events: auto;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .carousel-dots .dot.active {
+            background: #FF6600;
+            width: 26px;
+            border-radius: 12px;
+            box-shadow: 0 0 6px rgba(255,102,0,0.6);
+        }
+        .carousel-dots .dot:hover {
+            transform: scale(1.2);
+            background: #ffffff;
+        }
+        @media (max-width: 768px) {
+            .carousel-dots { bottom: 75px; gap: 10px; }
+            .carousel-dots .dot { width: 8px; height: 8px; }
+            .carousel-dots .dot.active { width: 22px; }
+        }
+        @media (max-width: 480px) {
+            .carousel-dots { bottom: 65px; }
+        }
+
+        /* 向下滚动箭头微调避免重叠 */
+        .scroll-arrow {
+            z-index: 25;
+            bottom: 24px;
+        }
+
+        /* 时间线连接线兼容保留 */
+        .timeline-line {
+            position: absolute;
+            top: 36px;
+            left: calc(50% + 40px);
+            right: calc(50% + 40px);
+            height: 3px;
+            background: linear-gradient(90deg, #0066CC, #3388d6);
+            border-radius: 2px;
+            z-index: 0;
+        }
+        @media (max-width: 767px) {
+            .timeline-line {
+                top: auto;
+                left: 36px;
+                right: auto;
+                width: 3px;
+                height: auto;
+                top: 60px;
+                bottom: 60px;
+                background: linear-gradient(180deg, #0066CC, #3388d6);
+            }
+        }
+        .timeline-step { position: relative; z-index: 1; }
+        .timeline-dot {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid #0066CC;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #0066CC;
+            transition: all 0.35s ease;
+            box-shadow: 0 4px 16px rgba(0, 102, 204, 0.15);
+            flex-shrink: 0;
+            margin: 0 auto;
+        }
+        .timeline-step:hover .timeline-dot {
+            background: #0066CC;
+            color: #ffffff;
+            transform: scale(1.1);
+            box-shadow: 0 8px 28px rgba(0, 102, 204, 0.3);
+        }
+
+        /* 移动端侧边栏 */
+        #mobile-sidebar {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            max-width: 85vw;
+            height: 100vh;
+            background: #ffffff;
+            z-index: 2000;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: -4px 0 30px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+        #mobile-sidebar.open { right: 0; }
+        #sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        #sidebar-overlay.show { opacity: 1; pointer-events: auto; }
+        .stat-number { font-variant-numeric: tabular-nums; }
+        .cta-gradient { background: linear-gradient(160deg, #004d99 0%, #0066CC 35%, #003366 100%); }
+        .client-logo-img {
+            transition: all 0.35s ease;
+            filter: grayscale(30%) opacity(0.85);
+        }
+        .client-logo-img:hover { filter: grayscale(0%) opacity(1); transform: scale(1.05); }
+        .footer-link { transition: color 0.25s ease, padding-left 0.25s ease; }
+        .footer-link:hover { color: #FF6600; padding-left: 4px; }
+        .custom-input:focus {
+            outline: none;
+            border-color: #0066CC;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+        @media (max-width: 360px) {
+            .hero-title { font-size: 1.6rem !important; line-height: 1.25 !important; }
+            .hero-subtitle { font-size: 0.85rem !important; }
+            .timeline-dot { width: 54px !important; height: 54px !important; font-size: 1.1rem !important; }
+        }
+    </style>
+</head>
+<body class="font-sans text-dark bg-white antialiased leading-relaxed">
+
+<!-- ==================== 导航栏 ==================== -->
+<header id="navbar" class="fixed top-0 left-0 w-full nav-transparent transition-all duration-300 z-[1000]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <a href="#hero" class="flex-shrink-0 flex items-center gap-2 no-underline">
+            <img src="xfd1.png" alt="信非达logo" class="h-10 md:h-12 w-auto object-contain rounded" width="180" height="60" loading="eager">
+            <span class="nav-logo-text text-base md:text-lg font-bold tracking-wide hidden sm:inline-block">信非达</span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-3">
+            <a href="#hero" class="nav-link px-2 xl:px-3 py-2 rounded-lg transition-colors">首页</a>
+            <a href="#services" class="nav-link px-2 xl:px-3 py-2 rounded-lg transition-colors">服务项目</a>
+            <a href="#process" class="nav-link px-2 xl:px-3 py-2 rounded-lg transition-colors">清关流程</a>
+            <a href="#about" class="nav-link px-2 xl:px-3 py-2 rounded-lg transition-colors">关于我们</a>
+            <a href="#cases" class="nav-link px-2 xl:px-3 py-2 rounded-lg transition-colors">客户案例</a>
+            <a href="#contact" class="nav-link px-2 xl:px-3 py-2 rounded-lg transition-colors">联系我们</a>
+        </nav>
+        <a href="#cta" class="hidden lg:inline-flex btn-hover-lift bg-accent hover:bg-accent-dark text-white font-semibold px-5 xl:px-6 py-2.5 rounded-full text-sm xl:text-base transition-all shadow-md hover:shadow-lg ml-2">免费获取报价</a>
+        <button id="mobile-menu-btn" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40" aria-label="打开导航菜单">
+            <svg id="menu-icon-bars" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+    </div>
+</header>
+<div id="sidebar-overlay" class="lg:hidden"></div>
+<aside id="mobile-sidebar" class="lg:hidden">
+    <div class="flex flex-col h-full">
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
+            <span class="font-bold text-lg text-primary">导航菜单</span>
+            <button id="sidebar-close-btn" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-100"><svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+        <nav class="flex flex-col gap-1 flex-1">
+            <a href="#hero" class="sidebar-link block px-4 py-3 rounded-lg text-dark hover:bg-blue-50 hover:text-primary font-medium">首页</a>
+            <a href="#services" class="sidebar-link block px-4 py-3 rounded-lg text-dark hover:bg-blue-50 hover:text-primary font-medium">服务项目</a>
+            <a href="#process" class="sidebar-link block px-4 py-3 rounded-lg text-dark hover:bg-blue-50 hover:text-primary font-medium">清关流程</a>
+            <a href="#about" class="sidebar-link block px-4 py-3 rounded-lg text-dark hover:bg-blue-50 hover:text-primary font-medium">关于我们</a>
+            <a href="#cases" class="sidebar-link block px-4 py-3 rounded-lg text-dark hover:bg-blue-50 hover:text-primary font-medium">客户案例</a>
+            <a href="#contact" class="sidebar-link block px-4 py-3 rounded-lg text-dark hover:bg-blue-50 hover:text-primary font-medium">联系我们</a>
+        </nav>
+        <div class="pt-4 border-t border-gray-200 mt-auto">
+            <a href="#cta" class="sidebar-link block w-full text-center bg-accent hover:bg-accent-dark text-white font-semibold px-6 py-3.5 rounded-full transition-all shadow-md">免费获取报价</a>
+        </div>
+    </div>
+</aside>
+
+<!-- ==================== HERO区：背景轮播 + 蒙层 + 内容 ==================== -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- 背景轮播容器 (两张图: 轮1.jpg, 轮3.jpg) -->
+    <div class="hero-bg-carousel">
+        <div class="carousel-slide" data-bg="轮1.jpg" style="background-image: url('轮1.jpg');"></div>
+         <div class="carousel-slide" data-bg="轮3.jpg" style="background-image: url('轮2.jpg');"></div>
+        <div class="carousel-slide" data-bg="轮3.jpg" style="background-image: url('轮3.jpg');"></div>
+    </div>
+    <!-- 半透明蒙层（位于背景之上，文字之下） -->
+    <div class="hero-overlay absolute inset-0 z-10"></div>
+
+    <!-- Hero内容区域 -->
+    <div class="relative z-20 text-center px-4 sm:px-6 max-w-5xl mx-auto py-20 md:py-24">
+        <p class="text-white/85 text-sm sm:text-base md:text-lg tracking-widest mb-3 md:mb-4 animate-fade-in font-medium" style="letter-spacing: 0.15em;">✈ 成都出发 &nbsp;|&nbsp; 专注肯尼亚全境清关</p>
+        <h1 class="hero-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4 md:mb-6 tracking-tight leading-tight" style="text-shadow: 0 3px 12px rgba(0,0,0,0.3);">信非达服务</h1>
+        <p class="hero-subtitle text-white/80 text-sm sm:text-base md:text-lg lg:text-xl mb-2 max-w-3xl mx-auto leading-relaxed">专注肯尼亚清关，<span class="text-accent-light font-semibold">专线专属服务</span>，提供一站式跨境物流解决方案</p>
+        <p class="hero-subtitle text-white/75 text-sm sm:text-base md:text-lg lg:text-xl mb-8 md:mb-10 max-w-3xl mx-auto leading-relaxed">太阳能/电子产品专线，<span class="text-accent-light font-semibold">3-5天极速清关</span>，全程可视化跟踪</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 mb-10 md:mb-14">
+            <a href="#cta" class="btn-hover-lift w-full sm:w-auto bg-white text-primary hover:bg-gray-100 font-bold px-8 py-3.5 rounded-full text-base md:text-lg transition-all shadow-xl hover:shadow-2xl text-center">立即咨询</a>
+            <a href="#services" class="btn-hover-lift w-full sm:w-auto border-2 border-white text-white hover:bg-white/15 font-bold px-8 py-3.5 rounded-full text-base md:text-lg transition-all text-center backdrop-blur-sm">查看服务</a>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10 md:gap-16 lg:gap-20">
+            <div class="text-center animate-fade-in" style="animation-delay: 0.3s;">
+                <p class="hero-stat text-2xl sm:text-3xl md:text-4xl font-extrabold text-white stat-number">3-5<span class="text-accent-light">天</span></p>
+                <p class="hero-stat-label text-white/65 text-xs sm:text-sm mt-1 tracking-wide">极速清关时效</p>
+            </div>
+            <div class="text-center animate-fade-in" style="animation-delay: 0.6s;">
+                <p class="hero-stat text-2xl sm:text-3xl md:text-4xl font-extrabold text-white stat-number" data-count="100">100<span class="text-accent-light">%</span></p>
+                <p class="hero-stat-label text-white/65 text-xs sm:text-sm mt-1 tracking-wide">客户通关率</p>
+            </div>
+        </div>
+    </div>
+    <!-- 轮播指示点 (手动交互) -->
+    <div class="carousel-dots" id="heroCarouselDots"></div>
+    <!-- 向下滚动箭头 -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-25 animate-bounce scroll-arrow">
+        <svg class="w-8 h-8 text-white/70" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+    </div>
+</section>
+
+<!-- ==================== 后续板块不变 (服务/优势/流程/关于/案例/CTA/页脚) ==================== -->
+<section id="services" class="py-16 md:py-20 lg:py-24 bg-gray-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 md:mb-16"><span class="inline-block text-accent font-semibold text-sm tracking-widest uppercase mb-2">Core Services</span><h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark tracking-tight">我们的核心服务</h2><div class="w-20 h-1 bg-accent mx-auto mt-4 rounded-full"></div><p class="text-gray-500 mt-4 max-w-2xl mx-auto text-sm md:text-base">覆盖肯尼亚全境清关物流全链路，为您提供一站式专业服务</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 lg:gap-8">
+            <div class="service-card bg-white rounded-2xl p-6 md:p-8 shadow-md hover:shadow-xl group"><div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary transition-colors"><svg class="w-7 h-7 text-primary group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M3 12l3-6h12l3 6M3 12v6a2 2 0 002 2h14a2 2 0 002-2v-6m-9 3h.01"/></svg></div><h3 class="text-lg md:text-xl font-bold text-dark mb-3 group-hover:text-primary">肯尼亚海运清关</h3><p class="text-gray-500 text-sm md:text-base">提供从中国主要港口到蒙巴萨港的整柜/拼柜海运清关服务，覆盖全肯尼亚境内配送。</p></div>
+            <div class="service-card bg-white rounded-2xl p-6 md:p-8 shadow-md hover:shadow-xl group"><div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary"><svg class="w-7 h-7 text-primary group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg></div><h3 class="text-lg md:text-xl font-bold text-dark mb-3 group-hover:text-primary">肯尼亚空运清关</h3><p class="text-gray-500 text-sm md:text-base">内罗毕乔莫·肯雅塔国际机场快速清关通道，3-5天极速完成全流程清关交付。</p></div>
+            <div class="service-card bg-white rounded-2xl p-6 md:p-8 shadow-md hover:shadow-xl group"><div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary"><svg class="w-7 h-7 text-primary group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><h3 class="text-lg md:text-xl font-bold text-dark mb-3">PVOC认证代办</h3><p class="text-gray-500 text-sm md:text-base">专业办理肯尼亚PVOC符合性认证，确保货物符合进口标准，避免清关延误和罚金。</p></div>
+            <div class="service-card bg-white rounded-2xl p-6 md:p-8 shadow-md hover:shadow-xl group"><div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary"><svg class="w-7 h-7 text-primary group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3 class="text-lg md:text-xl font-bold text-dark mb-3">蒙巴萨本地配送</h3><p class="text-gray-500 text-sm md:text-base">蒙巴萨自有车队，覆盖内罗毕、基苏木等主要城市，安全准时送达指定地址。</p></div>
+            <div class="service-card bg-white rounded-2xl p-6 md:p-8 shadow-md hover:shadow-xl group"><div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary"><svg class="w-7 h-7 text-primary group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg></div><h3 class="text-lg md:text-xl font-bold text-dark mb-3">仓储与拆柜服务</h3><p class="text-gray-500 text-sm md:text-base">蒙巴萨港区自有仓库，提供拆柜、分拣、贴标、短期仓储等增值服务。</p></div>
+            <div class="service-card bg-white rounded-2xl p-6 md:p-8 shadow-md hover:shadow-xl group"><div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary"><svg class="w-7 h-7 text-primary group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></div><h3 class="text-lg md:text-xl font-bold text-dark mb-3">门到门一站式服务</h3><p class="text-gray-500 text-sm md:text-base">从中国工厂提货到肯尼亚终端客户签收，全程托管，让您省心省力专注业务。</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="py-16 md:py-20 lg:py-24 bg-white"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-12 md:mb-16"><span class="inline-block text-accent font-semibold text-sm tracking-widest uppercase mb-2">Why Choose Us</span><h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark">为什么选择信非达</h2><div class="w-20 h-1 bg-accent mx-auto mt-4 rounded-full"></div><p class="text-gray-500 mt-4 max-w-2xl mx-auto">深耕肯尼亚市场多年，我们用专业和诚信赢得每一位客户的信赖</p></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 lg:gap-8"><div class="advantage-card bg-gray-light rounded-2xl p-6 md:p-8 text-center shadow-sm"><div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-5"><svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><h3 class="text-lg font-bold text-dark mb-3">肯尼亚本地团队</h3><p class="text-gray-500 text-sm">蒙巴萨自有办事处，熟悉当地海关政策与操作流程，第一时间响应清关需求。</p></div><div class="advantage-card bg-gray-light rounded-2xl p-6 md:p-8 text-center shadow-sm"><div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-5"><svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg></div><h3 class="text-lg font-bold text-dark mb-3">专业清关资质</h3><p class="text-gray-500 text-sm">拥有正规清关牌照，经验丰富的报关员团队，确保每一票货物合规高效通关。</p></div><div class="advantage-card bg-gray-light rounded-2xl p-6 md:p-8 text-center shadow-sm"><div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-5"><svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><h3 class="text-lg font-bold text-dark mb-3">透明一口价</h3><p class="text-gray-500 text-sm">无隐藏费用，报价包含所有清关环节，让您精准掌控物流成本，告别预算超支。</p></div><div class="advantage-card bg-gray-light rounded-2xl p-6 md:p-8 text-center shadow-sm"><div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-5"><svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></div><h3 class="text-lg font-bold text-dark mb-3">全程可视化</h3><p class="text-gray-500 text-sm">实时跟踪货物状态，随时查询物流信息，每个关键节点主动推送更新通知。</p></div></div></div></section>
+
+<section id="process" class="py-16 md:py-20 lg:py-24 bg-gray-light"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-12 md:mb-16"><span class="inline-block text-accent font-semibold text-sm tracking-widest uppercase mb-2">Clearance Process</span><h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark">简单4步，轻松清关</h2><div class="w-20 h-1 bg-accent mx-auto mt-4 rounded-full"></div><p class="text-gray-500 mt-4 max-w-2xl mx-auto">标准化操作流程，让复杂的跨境清关变得简单透明</p></div><div class="relative"><div class="timeline-line hidden md:block"></div><div class="timeline-line block md:hidden"></div><div class="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4 relative z-10"><div class="timeline-step text-center flex flex-col items-center"><div class="timeline-dot mb-4">1</div><h3 class="text-lg font-bold text-dark mb-2">提交资料</h3><p class="text-gray-500 text-sm">客户提供发票、箱单、提单等基础单证，我们协助审核确保资料齐全合规。</p></div><div class="timeline-step text-center flex flex-col items-center"><div class="timeline-dot mb-4">2</div><h3 class="text-lg font-bold text-dark mb-2">货物到港</h3><p class="text-gray-500 text-sm">实时追踪船期/航班动态，货物抵达蒙巴萨港或内罗毕机场后立即启动清关程序。</p></div><div class="timeline-step text-center flex flex-col items-center"><div class="timeline-dot mb-4">3</div><h3 class="text-lg font-bold text-dark mb-2">海关申报</h3><p class="text-gray-500 text-sm">专业报关员提交电子申报，配合海关查验，高效处理各类清关事宜。</p></div><div class="timeline-step text-center flex flex-col items-center"><div class="timeline-dot mb-4">4</div><h3 class="text-lg font-bold text-dark mb-2">送货上门</h3><p class="text-gray-500 text-sm">清关放行后，安排本地车队配送至指定地址，完成门到门交付。</p></div></div></div></div></section>
+
+<section id="about" class="py-16 md:py-20 lg:py-24 bg-white"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center"><div class="relative"><img src="轮船2.png" alt="信非达办公场景" class="w-full h-auto rounded-2xl shadow-xl object-cover" loading="lazy" width="600" height="400"><div class="absolute -bottom-5 -right-5 bg-accent text-white rounded-xl px-5 py-3 shadow-lg hidden sm:block"><p class="text-xs tracking-wide opacity-90">成立于</p><p class="text-2xl font-extrabold">2026</p></div></div><div><span class="inline-block text-accent font-semibold text-sm tracking-widest uppercase mb-2">About XFD</span><h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark mb-5">关于信非达</h2><div class="w-16 h-1 bg-accent rounded-full mb-6"></div><p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">成都信非达商贸有限责任公司是一家专注于<span class="text-primary font-semibold">肯尼亚市场</span>的专业清关货代公司，总部位于成都，在肯尼亚蒙巴萨设有自有办事处。</p><p class="text-gray-600 leading-relaxed mb-4 text-sm md:text-base">我们深耕肯尼亚清关行业多年，熟悉当地海关政策和操作流程，为<span class="text-accent font-semibold">太阳能、电子产品、机械设备</span>等行业客户提供高效、安全、低成本的一站式跨境物流服务。</p><a href="#cta" class="btn-hover-lift inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-semibold px-7 py-3 rounded-full transition-all shadow-md">了解更多 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></div></div></div></section>
+
+<section id="cases" class="py-16 md:py-20 lg:py-24 bg-gray-light"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-12 md:mb-16"><span class="inline-block text-accent font-semibold text-sm tracking-widest uppercase mb-2">Client Cases</span><h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark">合作客户案例</h2><div class="w-20 h-1 bg-accent mx-auto mt-4 rounded-full"></div><p class="text-gray-500 mt-4 max-w-2xl mx-auto">覆盖太阳能、电子电器、机械设备、建材家居等多个行业</p></div><div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6"><div class="bg-white rounded-xl p-4 md:p-6 flex items-center justify-center shadow-sm"><img src="https://picsum.photos/200/120?random=client1" alt="客户logo" class="client-logo-img max-h-16 w-auto object-contain" loading="lazy"></div><div class="bg-white rounded-xl p-4 md:p-6 flex items-center justify-center shadow-sm"><img src="https://picsum.photos/200/120?random=client2" alt="客户logo" class="client-logo-img max-h-16 w-auto object-contain" loading="lazy"></div><div class="bg-white rounded-xl p-4 md:p-6 flex items-center justify-center shadow-sm"><img src="https://picsum.photos/200/120?random=client3" alt="客户logo" class="client-logo-img max-h-16 w-auto object-contain" loading="lazy"></div><div class="bg-white rounded-xl p-4 md:p-6 flex items-center justify-center shadow-sm"><img src="https://picsum.photos/200/120?random=client4" alt="客户logo" class="client-logo-img max-h-16 w-auto object-contain" loading="lazy"></div><div class="bg-white rounded-xl p-4 md:p-6 flex items-center justify-center shadow-sm"><img src="https://picsum.photos/200/120?random=client5" alt="客户logo" class="client-logo-img max-h-16 w-auto object-contain" loading="lazy"></div><div class="bg-white rounded-xl p-4 md:p-6 flex items-center justify-center shadow-sm"><img src="https://picsum.photos/200/120?random=client6" alt="客户logo" class="client-logo-img max-h-16 w-auto object-contain" loading="lazy"></div></div><div class="flex flex-wrap justify-center gap-3 mt-8"><span class="bg-white text-primary border border-primary/20 px-4 py-2 rounded-full text-sm font-medium">☀ 太阳能</span><span class="bg-white text-primary border border-primary/20 px-4 py-2 rounded-full text-sm font-medium">📱 电子电器</span><span class="bg-white text-primary border border-primary/20 px-4 py-2 rounded-full text-sm font-medium">⚙ 机械设备</span><span class="bg-white text-primary border border-primary/20 px-4 py-2 rounded-full text-sm font-medium">🏠 建材家居</span></div></div></section>
+
+<section id="cta" class="cta-gradient py-16 md:py-20 relative overflow-hidden"><div class="relative z-10 max-w-4xl mx-auto px-4 text-center"><svg class="w-16 h-16 text-accent-light mx-auto mb-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-4">有货物需要发往肯尼亚？</h2><p class="text-white/80 text-lg md:text-xl mb-8">立即获取<span class="text-accent-light font-bold">免费精准报价</span>，专业顾问一对一服务</p><a href="#contact" class="btn-hover-lift inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white font-bold px-10 py-4 rounded-full text-lg md:text-xl transition-all shadow-2xl">立即咨询报价 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a><p class="text-white/50 text-sm mt-6">✅ 24小时内回复 &nbsp;|&nbsp; ✅ 无任何隐藏费用 &nbsp;|&nbsp; ✅ 终身免费咨询</p></div></section>
+
+<footer id="contact" class="bg-dark text-white pt-16 md:pt-20 pb-8"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-12"><div><img src="xfd1.png" alt="信非达logo" class="h-10 w-auto object-contain rounded mb-4" width="180" height="60" loading="lazy"><p class="text-gray-400 text-sm leading-relaxed mt-3">成都信非达商贸有限责任公司，专注肯尼亚清关物流服务，为全球客户提供专业、高效、可靠的一站式跨境物流解决方案。</p><div class="flex gap-3 mt-5"><span class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center text-white/60 text-xs hover:bg-accent transition-colors cursor-pointer">微</span><span class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center text-white/60 text-xs hover:bg-accent transition-colors cursor-pointer">信</span><span class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center text-white/60 text-xs hover:bg-accent transition-colors cursor-pointer">抖</span></div></div><div><h3 class="text-white font-bold text-lg mb-5">快速链接</h3><ul class="space-y-2.5"><li><a href="#hero" class="footer-link text-gray-400 text-sm hover:text-accent">首页</a></li><li><a href="#services" class="footer-link text-gray-400 text-sm hover:text-accent">服务项目</a></li><li><a href="#process" class="footer-link text-gray-400 text-sm hover:text-accent">清关流程</a></li><li><a href="#about" class="footer-link text-gray-400 text-sm hover:text-accent">关于我们</a></li><li><a href="#cases" class="footer-link text-gray-400 text-sm hover:text-accent">客户案例</a></li><li><a href="#cta" class="footer-link text-gray-400 text-sm hover:text-accent">免费报价</a></li></ul></div><div><h3 class="text-white font-bold text-lg mb-5">联系方式</h3><ul class="space-y-3"><li class="flex gap-3"><svg class="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg><span class="text-gray-400 text-sm">19961532339</span></li><li class="flex gap-3"><svg class="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span class="text-gray-400 text-sm break-all">3421882848@qq.com</span></li><li class="flex gap-3"><svg class="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span class="text-gray-400 text-sm">中国（四川）自由贸易试验区成都市天府新区正兴街道夔州大道4536号附256号</span></li><li class="flex gap-3"><svg class="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span class="text-gray-400 text-sm">肯尼亚：蒙巴萨港KEMBA</span></li></ul></div><div class="text-center sm:text-left"><h3 class="text-white font-bold text-lg mb-5">微信咨询</h3><div class="bg-white p-3 rounded-xl inline-block shadow-lg"><img src="wx.png" alt="微信二维码" class="w-36 h-36 object-cover rounded-lg" loading="lazy" width="150" height="150"></div><p class="text-gray-500 text-xs mt-3">扫码添加顾问微信</p></div></div><div class="border-t border-white/10 pt-8 text-center"><p class="text-gray-500 text-xs md:text-sm">&copy; 2026 四川信非达国际货运代理有限公司 &nbsp;保留所有权利</p><p class="text-gray-600 text-xs mt-2"><span class="hover:text-gray-400 cursor-pointer">备案号：蜀ICP备xxxxxxxx号</span> &nbsp;|&nbsp; <span class="hover:text-gray-400 cursor-pointer">隐私政策</span> &nbsp;|&nbsp; <span class="hover:text-gray-400 cursor-pointer">服务条款</span></p></div></div></footer>
+
+<script>
+(function() {
+    // ========= 背景轮播逻辑 (轮1.jpg / 轮3.jpg) ==========
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dotsContainer = document.getElementById('heroCarouselDots');
+    let currentIndex = 0;
+    let intervalId = null;
+    const totalSlides = slides.length;
+    
+    // 创建指示点
+    function createDots() {
+        if (!dotsContainer) return;
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === currentIndex) dot.classList.add('active');
+            dot.setAttribute('data-index', i);
+            dot.addEventListener('click', () => {
+                if (intervalId) clearInterval(intervalId);
+                goToSlide(i);
+                startAutoPlay();
+            });
+            dotsContainer.appendChild(dot);
+        }
+    }
+    
+    // 切换至指定slide
+    function goToSlide(index) {
+        if (index === currentIndex) return;
+        slides.forEach((slide, i) => {
+            if (i === index) slide.classList.add('active');
+            else slide.classList.remove('active');
+        });
+        // 更新指示点状态
+        const dots = document.querySelectorAll('.carousel-dots .dot');
+        dots.forEach((dot, i) => {
+            if (i === index) dot.classList.add('active');
+            else dot.classList.remove('active');
+        });
+        currentIndex = index;
+    }
+    
+    // 下一张
+    function nextSlide() {
+        let next = (currentIndex + 1) % totalSlides;
+        goToSlide(next);
+    }
+    
+    // 自动播放
+    function startAutoPlay() {
+        if (intervalId) clearInterval(intervalId);
+        intervalId = setInterval(() => {
+            nextSlide();
+        }, 5000); // 5秒切换
+    }
+    
+    // 初始化轮播：设置第一张为active，预加载图片并启动
+    function initCarousel() {
+        if (slides.length === 0) return;
+        // 默认第一张激活
+        slides[0].classList.add('active');
+        slides.forEach((slide, idx) => {
+            if (idx !== 0) slide.classList.remove('active');
+        });
+        currentIndex = 0;
+        createDots();
+        startAutoPlay();
+        // 可选：鼠标悬停暂停轮播，离开恢复
+        const heroSection = document.getElementById('hero');
+        if (heroSection) {
+            heroSection.addEventListener('mouseenter', () => {
+                if (intervalId) clearInterval(intervalId);
+                intervalId = null;
+            });
+            heroSection.addEventListener('mouseleave', () => {
+                if (!intervalId) startAutoPlay();
+            });
+        }
+    }
+    
+    // 导航栏逻辑
+    const navbar = document.getElementById('navbar');
+    function updateNavbarOnScroll() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        if (scrollTop > 80) {
+            navbar.classList.remove('nav-transparent');
+            navbar.classList.add('nav-solid');
+        } else {
+            navbar.classList.add('nav-transparent');
+            navbar.classList.remove('nav-solid');
+        }
+    }
+    updateNavbarOnScroll();
+    window.addEventListener('scroll', updateNavbarOnScroll, { passive: true });
+    
+    // 移动端侧边栏
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileSidebar = document.getElementById('mobile-sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
+    const menuIconBars = document.getElementById('menu-icon-bars');
+    const menuIconClose = document.getElementById('menu-icon-close');
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+    function openSidebar() { mobileSidebar.classList.add('open'); sidebarOverlay.classList.add('show'); menuIconBars.classList.add('hidden'); menuIconClose.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    function closeSidebar() { mobileSidebar.classList.remove('open'); sidebarOverlay.classList.remove('show'); menuIconBars.classList.remove('hidden'); menuIconClose.classList.add('hidden'); document.body.style.overflow = ''; }
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => { if (mobileSidebar.classList.contains('open')) closeSidebar(); else openSidebar(); });
+    if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+    if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeSidebar);
+    sidebarLinks.forEach(link => link.addEventListener('click', () => setTimeout(closeSidebar, 150)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobileSidebar?.classList.contains('open')) closeSidebar(); });
+    
+    // 平滑滚动锚点并在侧边栏开启时关闭
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            const targetElement = document.querySelector(targetId);
+            if (targetElement && mobileSidebar?.classList.contains('open')) closeSidebar();
+        });
+    });
+    
+    // 视口渐入动画
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.service-card, .advantage-card, .timeline-step, .client-logo-img').forEach((el, idx) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = `all 0.5s cubic-bezier(0.4, 0, 0.2, 1) ${idx * 0.08}s`;
+            observer.observe(el);
+        });
+    } else {
+        document.querySelectorAll('.service-card, .advantage-card, .timeline-step, .client-logo-img').forEach(el => el.style.opacity = '1');
+    }
+    
+    // 统计数字动画
+    function animateCountUp(element, targetValue, duration) {
+        const startValue = 0, startTime = performance.now();
+        const hasPercent = element.textContent.includes('%');
+        const hasPlus = element.textContent.includes('+');
+        function updateNumber(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+            let current = Math.floor(startValue + (targetValue - startValue) * eased);
+            if (hasPlus) element.textContent = current + '+';
+            else if (hasPercent) element.textContent = current + '%';
+            else element.textContent = current;
+            if (progress < 1) requestAnimationFrame(updateNumber);
+            else { if (hasPlus) element.textContent = targetValue + '+'; else if (hasPercent) element.textContent = targetValue + '%'; else element.textContent = targetValue; }
+        }
+        requestAnimationFrame(updateNumber);
+    }
+    if ('IntersectionObserver' in window) {
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('[data-count]');
+                    statNumbers.forEach(statEl => {
+                        const targetVal = parseInt(statEl.getAttribute('data-count'), 10);
+                        if (targetVal && !statEl.dataset.animated) {
+                            statEl.dataset.animated = 'true';
+                            animateCountUp(statEl, targetVal, 1800);
+                        }
+                    });
+                    statObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        const heroStats = document.querySelector('#hero .flex.flex-col.sm\\:flex-row');
+        if (heroStats) statObserver.observe(heroStats);
+    }
+    
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            if (window.innerWidth >= 1024 && mobileSidebar?.classList.contains('open')) closeSidebar();
+            updateNavbarOnScroll();
+        }, 200);
+    });
+    
+    // 启动轮播
+    initCarousel();
+    console.log('✅ 信非达官网已启动 | 背景轮播（轮1.jpg / 轮3.jpg）已激活');
+})();
+</script>
+</body>
+</html>
