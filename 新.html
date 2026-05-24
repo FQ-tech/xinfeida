@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>信非达智策AI - 肯尼亚太阳能清关全流程服务 | 智能轮播背景</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #0a0e17;
+            --bg-card: #111827;
+            --bg-card-hover: #1a2332;
+            --primary: #3b82f6;
+            --primary-glow: #60a5fa;
+            --accent: #f59e0b;
+            --accent-glow: #fbbf24;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-glow: rgba(59, 130, 246, 0.3);
+            --glass-bg: rgba(17, 24, 39, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --radius-sm: 10px;
+            --radius: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 60px rgba(59, 130, 246, 0.15);
+            --shadow-accent: 0 0 40px rgba(245, 158, 11, 0.2);
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(59, 130, 246, 0.3) transparent;
+            scroll-padding-top: 88px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(59, 130, 246, 0.35);
+            border-radius: 10px;
+        }
+
+        body {
+            font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background: var(--bg-deep);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============ 鼠标光晕跟随 ============ */
+        .cursor-glow {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.07) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.5s;
+            will-change: left, top;
+        }
+
+        /* ============ 导航栏 ============ */
+        .navbar {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 48px);
+            max-width: 1280px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 60px;
+            z-index: 1000;
+            transition: all var(--transition);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .navbar.scrolled {
+            top: 6px;
+            border-radius: 50px;
+            border-color: var(--border-glow);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6), var(--shadow-glow);
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            height: 64px;
+            padding: 0 28px;
+            gap: 32px;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            filter: brightness(1.2) contrast(1.1) drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
+            transition: all var(--transition);
+        }
+        .logo-img:hover {
+            filter: brightness(1.4) contrast(1.15) drop-shadow(0 0 16px rgba(255, 255, 255, 0.35));
+            transform: scale(1.04);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+            justify-self: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 14px;
+            padding: 9px 18px;
+            border-radius: 50px;
+            transition: all var(--transition);
+            position: relative;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .nav-menu a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .quote-btn-nav {
+            background: linear-gradient(135deg, var(--accent), #e67e00);
+            color: #000;
+            border: none;
+            padding: 11px 26px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.35);
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .quote-btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(245, 158, 11, 0.55);
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all var(--transition);
+        }
+        .mobile-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* ============ 轮播图样式 (仿xfd专业轮播) ============ */
+        .hero-bg-carousel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center 30%;
+            background-repeat: no-repeat;
+            transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 0;
+            will-change: opacity;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(10, 14, 23, 0.75) 0%, rgba(0, 0, 0, 0.65) 100%);
+            z-index: 10;
+        }
+        .carousel-dots {
+            position: absolute;
+            bottom: 100px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 30;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            pointer-events: none;
+        }
+        .carousel-dots .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            pointer-events: auto;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .carousel-dots .dot.active {
+            background: #FF6600;
+            width: 26px;
+            border-radius: 12px;
+            box-shadow: 0 0 6px rgba(255,102,0,0.6);
+        }
+        .carousel-dots .dot:hover {
+            transform: scale(1.2);
+            background: #ffffff;
+        }
+        @media (max-width: 768px) {
+            .carousel-dots { bottom: 75px; gap: 10px; }
+            .carousel-dots .dot { width: 8px; height: 8px; }
+            .carousel-dots .dot.active { width: 22px; }
+        }
+        @media (max-width: 480px) {
+            .carousel-dots { bottom: 65px; }
+        }
+
+        /* ============ Hero区域 ============ */
+        .hero {
+            position: relative;
+            margin-top: 100px;
+            padding: 80px 24px 100px;
+            z-index: 2;
+            overflow: hidden;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 20;
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            color: var(--primary-glow);
+            font-weight: 600;
+            margin-bottom: 28px;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+        }
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; box-shadow: 0 0 6px #22c55e; }
+            50% { opacity: 0.35; box-shadow: 0 0 2px #22c55e; }
+        }
+
+        .hero-content h1 {
+            font-size: clamp(36px, 5vw, 58px);
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 22px;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+        }
+        .hero-content h1 .gradient-text {
+            background: linear-gradient(135deg, var(--primary-glow), #8b5cf6, var(--accent-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease-in-out infinite;
+            background-size: 200% 200%;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-content p {
+            font-size: 17px;
+            color: rgba(255,255,240,0.9);
+            margin-bottom: 38px;
+            line-height: 1.8;
+            max-width: 540px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #fff;
+            border: none;
+            padding: 16px 34px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: 0 6px 28px rgba(59, 130, 246, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            letter-spacing: 0.4px;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(12px);
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            padding: 16px 34px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            text-decoration: none;
+        }
+        .btn-secondary:hover {
+            border-color: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Hero 右侧统计卡片玻璃质感加强 */
+        .hero-stats {
+            display: grid;
+            grid-template-rows: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .stat-card {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 22px 24px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card:hover {
+            border-color: var(--border-glow);
+            transform: translateX(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+        .stat-card .stat-number {
+            font-size: 38px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, var(--primary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+            letter-spacing: -1px;
+        }
+        .stat-card .stat-label {
+            font-size: 13px;
+            color: #cbd5e6;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        /* ============ 通用区域样式 (保留原设计) ============ */
+        .section {
+            padding: 90px 24px;
+            position: relative;
+            z-index: 2;
+            background: var(--bg-deep);
+        }
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        .section-header .section-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--primary-glow);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            padding: 5px 14px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 50px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        .section-header h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+        }
+        .section-header h2 span {
+            background: linear-gradient(135deg, var(--primary-glow), var(--accent-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 28px;
+        }
+        .service-card {
+            background: var(--bg-card);
+            padding: 36px 30px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-subtle);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            box-shadow: var(--shadow-card);
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), #8b5cf6);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--border-glow);
+            background: var(--bg-card-hover);
+            box-shadow: var(--shadow-glow), 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary-glow);
+            margin-bottom: 22px;
+            transition: all var(--transition);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+        }
+        .service-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+        .service-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .service-feature {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+            padding: 7px 14px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .advantages {
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.4) 0%, rgba(10, 14, 23, 0.9) 100%);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .advantage-item {
+            text-align: center;
+            padding: 32px 20px;
+            background: var(--glass-bg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-subtle);
+            transition: all var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            backdrop-filter: blur(8px);
+        }
+        .advantage-item:hover {
+            border-color: var(--border-glow);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-glow);
+            background: rgba(30, 40, 55, 0.8);
+        }
+        .advantage-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: var(--primary-glow);
+            margin: 0 auto 20px;
+            transition: all var(--transition);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        .advantage-item h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .advantage-item p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* 报价表单区域 */
+        .quote-section {
+            padding: 90px 24px;
+            background: var(--bg-deep);
+            position: relative;
+            z-index: 2;
+        }
+        .quote-container {
+            max-width: 780px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .quote-form {
+            background: var(--bg-card);
+            padding: 44px 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+        }
+        .quote-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+        .form-group {
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 7px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            color: #fff;
+            transition: all var(--transition);
+            font-family: inherit;
+            outline: none;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: #fff;
+            border: none;
+            padding: 17px 44px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: 0 6px 28px rgba(59, 130, 246, 0.4);
+            width: 100%;
+        }
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(59, 130, 246, 0.6);
+        }
+        .footer {
+            background: rgba(8, 10, 16, 0.95);
+            border-top: 1px solid var(--border-subtle);
+            padding: 60px 24px 30px;
+            position: relative;
+            z-index: 2;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .social-links a {
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all var(--transition);
+        }
+        .social-links a:hover {
+            background: var(--accent);
+            color: #000;
+            transform: translateY(-3px);
+        }
+        .footer-column h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+        .footer-column a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+        .footer-column a:hover {
+            color: var(--primary-glow);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 26px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+        @media (max-width: 1024px) {
+            .hero-container { grid-template-columns: 1fr; gap: 40px; }
+            .hero-stats { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto; }
+            .advantages-grid { grid-template-columns: repeat(2,1fr); }
+            .footer-grid { grid-template-columns: repeat(2,1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero-stats { grid-template-columns: 1fr; }
+            .advantages-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .quote-form-grid { grid-template-columns: 1fr; }
+            .hero { padding: 60px 16px 80px; margin-top: 85px; }
+            .navbar { width: calc(100% - 24px); }
+        }
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- 鼠标光晕 -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- 导航栏 -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="https://cyh.cdxfd.com/" target="_blank" rel="noopener">
+            <img src="https://aka.doubaocdn.com/s/STfT1wTaGW" alt="信非达智策AI" class="logo-img">
+        </a>
+        <ul class="nav-menu">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#services">服务项目</a></li>
+            <li><a href="#advantages">核心优势</a></li>
+            <li><a href="#quote">获取报价</a></li>
+            <li><a href="#contact">联系我们</a></li>
+        </ul>
+        <a href="https://cyh.cdxfd.com/" target="_blank" class="quote-btn-nav"><i class="fas fa-calculator"></i> 真实报价</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+
+<!-- Hero 区域 + 轮播背景 -->
+<section class="hero" id="home">
+    <!-- 轮播背景容器 -->
+    <div class="hero-bg-carousel">
+        <div class="carousel-slide" data-bg="轮1.jpg" style="background-image: url('轮1.jpg');"></div>
+        <div class="carousel-slide" data-bg="轮2.jpg" style="background-image: url('轮2.jpg');"></div>
+        <div class="carousel-slide" data-bg="轮3.jpg" style="background-image: url('轮3.jpg');"></div>
+    </div>
+    <div class="hero-overlay"></div> <!-- 蒙层提升文字可读性 -->
+    <div class="hero-container">
+        <div class="hero-content">
+            <div class="hero-badge"><span class="dot"></span> AI智能清关系统已上线 · 7×24小时在线服务</div>
+            <h1>肯尼亚太阳能<span class="gradient-text">AI智能清关</span><br>全流程解决方案</h1>
+            <p>信非达智策AI专注于肯尼亚新能源清关服务，运用人工智能技术实现双清到门、贸易风控、供应链协同，为您的太阳能项目提供高效、安全、透明的一站式清关体验。</p>
+            <div class="hero-buttons">
+                <a href="https://cyh.cdxfd.com/" target="_blank" class="btn-primary"><i class="fas fa-rocket"></i> 立即获取报价</a>
+                <a href="#services" class="btn-secondary"><i class="fas fa-info-circle"></i> 了解服务详情</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-card"><div class="stat-number" data-count="500">500+</div><div class="stat-label">成功清关案例</div></div>
+            <div class="stat-card"><div class="stat-number" data-count="99.8">99.8%</div><div class="stat-label">清关成功率</div></div>
+            <div class="stat-card"><div class="stat-number" data-count="48">48h</div><div class="stat-label">极速通关时效</div></div>
+        </div>
+    </div>
+    <div class="carousel-dots" id="heroCarouselDots"></div>
+</section>
+
+<!-- 后续不变：服务、优势、报价等 (复用原设计) -->
+<section class="section" id="services">
+    <div class="section-container">
+        <div class="section-header"><div class="section-tag">Our Services</div><h2><span>AI驱动</span>的专业清关服务</h2><p>依托人工智能技术，为肯尼亚太阳能项目提供全方位智能化清关解决方案</p></div>
+        <div class="services-grid">
+            <a href="https://cyh.cdxfd.com/" class="service-card animate-on-scroll"><div class="service-icon"><i class="fas fa-truck-fast"></i></div><h3>AI智能双清到门服务</h3><p>运用AI算法优化清关路径，实现出口国与进口国双重清关智能处理，门到门一站式配送服务。</p><div class="service-features"><span class="service-feature">出口清关</span><span class="service-feature">进口清关</span><span class="service-feature">末端配送</span></div></a>
+            <a href="https://cyh.cdxfd.com/" class="service-card animate-on-scroll"><div class="service-icon"><i class="fas fa-solar-panel"></i></div><h3>AI新能源专项清关</h3><p>针对太阳能光伏板、逆变器、储能电池等新能源设备，AI智能归类HS编码，精准匹配肯尼亚新能源政策优惠。</p><div class="service-features"><span class="service-feature">光伏组件</span><span class="service-feature">储能设备</span><span class="service-feature">税费优化</span></div></a>
+            <a href="https://cyh.cdxfd.com/" class="service-card animate-on-scroll"><div class="service-icon"><i class="fas fa-shield-halved"></i></div><h3>AI贸易风控服务</h3><p>智能风控系统实时监控清关风险，AI预测查验概率，提前预警合规风险，确保货物顺利通关。</p><div class="service-features"><span class="service-feature">风险预警</span><span class="service-feature">合规检查</span><span class="service-feature">查验预测</span></div></a>
+            <a href="https://cyh.cdxfd.com/" class="service-card animate-on-scroll"><div class="service-icon"><i class="fas fa-network-wired"></i></div><h3>AI供应链协同服务</h3><p>打通供应链各环节数据孤岛，AI智能调度物流资源，实现供应商、物流商、清关行多方协同。</p><div class="service-features"><span class="service-feature">数据打通</span><span class="service-feature">智能调度</span><span class="service-feature">多方协同</span></div></a>
+            <a href="https://cyh.cdxfd.com/" class="service-card animate-on-scroll"><div class="service-icon"><i class="fas fa-chart-line"></i></div><h3>数据驱动型客户服务</h3><p>基于大数据分析，AI客服7×24小时在线响应，智能推送清关进度，定期生成清关数据分析报告。</p><div class="service-features"><span class="service-feature">24h客服</span><span class="service-feature">进度推送</span><span class="service-feature">决策支持</span></div></a>
+        </div>
+    </div>
+</section>
+
+<section class="section advantages" id="advantages">
+    <div class="section-container">
+        <div class="section-header"><div class="section-tag">Why Choose Us</div><h2>为什么选择<span>信非达智策AI</span></h2><p>专业团队+AI技术，打造肯尼亚太阳能清关行业标杆服务</p></div>
+        <div class="advantages-grid">
+            <a href="https://cyh.cdxfd.com/" class="advantage-item animate-on-scroll"><div class="advantage-icon"><i class="fas fa-brain"></i></div><h4>AI智能引擎</h4><p>自主研发清关AI算法，效率提升300%</p></a>
+            <a href="https://cyh.cdxfd.com/" class="advantage-item animate-on-scroll"><div class="advantage-icon"><i class="fas fa-map-location-dot"></i></div><h4>本地深度资源</h4><p>肯尼亚本土团队，深耕清关行业10年</p></a>
+            <a href="https://cyh.cdxfd.com/" class="advantage-item animate-on-scroll"><div class="advantage-icon"><i class="fas fa-bolt"></i></div><h4>极速通关体验</h4><p>绿色通道优先处理，平均48小时完成清关</p></a>
+            <a href="https://cyh.cdxfd.com/" class="advantage-item animate-on-scroll"><div class="advantage-icon"><i class="fas fa-eye"></i></div><h4>全程透明可视</h4><p>实时物流追踪，费用透明无隐藏收费</p></a>
+        </div>
+    </div>
+</section>
+
+<section class="quote-section" id="quote">
+    <div class="quote-container"><h2>获取真实报价</h2><p>填写以下信息，AI系统将在1分钟内为您生成精准的清关报价方案</p>
+        <div class="quote-form"><form id="quoteForm" onsubmit="handleSubmit(event)"><div class="quote-form-grid"><div class="form-group"><label>公司名称</label><input type="text" placeholder="请输入公司名称" required></div><div class="form-group"><label>联系人</label><input type="text" placeholder="联系人姓名" required></div><div class="form-group"><label>联系电话</label><input type="tel" placeholder="手机号码" required></div><div class="form-group"><label>电子邮箱</label><input type="email" placeholder="邮箱地址"></div><div class="form-group"><label>货物类型</label><select required><option value="">请选择</option><option>太阳能光伏板</option><option>逆变器</option><option>储能电池</option><option>支架系统</option></select></div><div class="form-group"><label>货值（USD）</label><input type="number" placeholder="货物总价值"></div><div class="form-group full-width"><label>项目描述</label><textarea rows="4" placeholder="请简要描述您的太阳能项目情况..."></textarea></div></div><button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> 立即获取AI智能报价</button></form></div>
+    </div>
+</section>
+
+<footer class="footer" id="contact">
+    <div class="footer-container"><div class="footer-grid"><div class="footer-brand"><img src="https://aka.doubaocdn.com/s/STfT1wTaGW" alt="信非达智策AI" style="height:36px; margin-bottom:16px;"><p>信非达智策AI专注于肯尼亚新能源清关服务，运用人工智能技术为中国企业出海非洲提供专业、高效、安全的一站式清关解决方案。</p><div class="social-links"><a href="#"><i class="fab fa-weixin"></i></a><a href="#"><i class="fab fa-weibo"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div></div><div class="footer-column"><h4>服务项目</h4><ul><li><a href="#">AI智能双清到门</a></li><li><a href="#">新能源专项清关</a></li><li><a href="#">贸易风控服务</a></li></ul></div><div class="footer-column"><h4>关于我们</h4><ul><li><a href="#">公司介绍</a></li><li><a href="#">成功案例</a></li><li><a href="#">新闻动态</a></li></ul></div><div class="footer-column"><h4>联系我们</h4><ul><li><a href="#"><i class="fas fa-phone"></i> 400-888-8888</a></li><li><a href="#"><i class="fas fa-envelope"></i> service@xinfeida.com</a></li><li><a href="#"><i class="fas fa-map-marker-alt"></i> 成都市高新区</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 信非达智策AI 版权所有 | 肯尼亚太阳能清关专家</p><p>专注非洲新能源市场 · 助力中国企业出海</p></div></div>
+</footer>
+
+<script>
+    // ============ 轮播图核心功能 ============
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dotsContainer = document.getElementById('heroCarouselDots');
+    let currentIndex = 0;
+    let intervalId = null;
+    const totalSlides = slides.length;
+    function createDots() {
+        if (!dotsContainer) return;
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === currentIndex) dot.classList.add('active');
+            dot.setAttribute('data-index', i);
+            dot.addEventListener('click', () => {
+                if (intervalId) clearInterval(intervalId);
+                goToSlide(i);
+                startAutoPlay();
+            });
+            dotsContainer.appendChild(dot);
+        }
+    }
+    function goToSlide(index) {
+        if (index === currentIndex) return;
+        slides.forEach((slide, i) => {
+            if (i === index) slide.classList.add('active');
+            else slide.classList.remove('active');
+        });
+        const dots = document.querySelectorAll('.carousel-dots .dot');
+        dots.forEach((dot, i) => {
+            if (i === index) dot.classList.add('active');
+            else dot.classList.remove('active');
+        });
+        currentIndex = index;
+    }
+    function nextSlide() { let next = (currentIndex + 1) % totalSlides; goToSlide(next); }
+    function startAutoPlay() { if (intervalId) clearInterval(intervalId); intervalId = setInterval(() => nextSlide(), 5000); }
+    if (slides.length) { slides[0].classList.add('active'); currentIndex = 0; createDots(); startAutoPlay(); const heroSec = document.getElementById('home'); if(heroSec){ heroSec.addEventListener('mouseenter',()=>{ if(intervalId){clearInterval(intervalId); intervalId=null;}}); heroSec.addEventListener('mouseleave',()=>{ if(!intervalId) startAutoPlay(); }); } }
+
+    // ============ 鼠标光晕 ============
+    const cursorGlow = document.getElementById('cursorGlow');
+    let mouseX = -200, mouseY = -200, currentX = -200, currentY = -200;
+    document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; cursorGlow.style.opacity = '1'; });
+    document.addEventListener('mouseleave', () => { cursorGlow.style.opacity = '0'; });
+    function animateGlow() { currentX += (mouseX - currentX) * 0.08; currentY += (mouseY - currentY) * 0.08; cursorGlow.style.left = currentX + 'px'; cursorGlow.style.top = currentY + 'px'; requestAnimationFrame(animateGlow); }
+    animateGlow();
+
+    // 导航栏滚动
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { if (window.scrollY > 40) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled'); });
+    
+    // 滚动渐现动画
+    const observerOpt = { threshold: 0.15, rootMargin: '0px 0px -40px 0px' };
+    const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); }, observerOpt);
+    document.querySelectorAll('.animate-on-scroll').forEach(el => obs.observe(el));
+    setTimeout(() => { document.querySelectorAll('.animate-on-scroll').forEach(el => { if(el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible'); }); }, 200);
+    
+    // 移动端菜单
+    const mobileBtn = document.getElementById('mobileMenuBtn'), navMenu = document.querySelector('.nav-menu');
+    let menuOpen = false;
+    mobileBtn.addEventListener('click', () => {
+        menuOpen = !menuOpen;
+        if(menuOpen){ navMenu.style.display = 'flex'; navMenu.style.flexDirection = 'column'; navMenu.style.position = 'absolute'; navMenu.style.top = '72px'; navMenu.style.left = '16px'; navMenu.style.right = '16px'; navMenu.style.background = 'rgba(17,24,39,0.95)'; navMenu.style.backdropFilter = 'blur(20px)'; navMenu.style.borderRadius = '20px'; navMenu.style.padding = '20px'; navMenu.style.border = '1px solid rgba(255,255,255,0.08)'; mobileBtn.innerHTML = '<i class="fas fa-times"></i>'; }
+        else { navMenu.style.display = ''; navMenu.style.flexDirection = ''; navMenu.style.position = ''; navMenu.style.background = ''; navMenu.style.padding = ''; mobileBtn.innerHTML = '<i class="fas fa-bars"></i>'; }
+    });
+    window.addEventListener('resize', () => { if(window.innerWidth > 768){ navMenu.style.display = ''; navMenu.style.flexDirection = ''; navMenu.style.position = ''; navMenu.style.background = ''; navMenu.style.padding = ''; mobileBtn.innerHTML = '<i class="fas fa-bars"></i>'; menuOpen=false; } });
+    document.querySelectorAll('.nav-menu a').forEach(link => link.addEventListener('click',()=>{ if(menuOpen && window.innerWidth<=768){ menuOpen=false; navMenu.style.display='none'; mobileBtn.innerHTML='<i class="fas fa-bars"></i>'; } }));
+
+    function handleSubmit(e){ e.preventDefault(); const btn = document.querySelector('.submit-btn'); const original = btn.innerHTML; btn.innerHTML = '<i class="fas fa-check"></i> 报价请求已提交！'; btn.disabled=true; btn.style.background='linear-gradient(135deg, #22c55e, #16a34a)'; setTimeout(()=>{ alert('✅ 感谢您的咨询！\n\nAI系统已收到报价请求，专业顾问将尽快联系您。\n官网：https://cyh.cdxfd.com/'); btn.innerHTML=original; btn.style.background=''; btn.disabled=false; document.getElementById('quoteForm').reset(); },1500); }
+</script>
+</body>
+</html>
